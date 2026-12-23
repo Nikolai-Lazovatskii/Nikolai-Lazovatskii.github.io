@@ -1,0 +1,191 @@
+.experience-section,
+.education-section {
+  width: 100%;
+  padding: 64px 40px 24px;
+}
+
+.experience-section h2,
+.education-section h2 {
+  display: inline-block;
+  max-width: 100%;
+  background-color: var(--surface-light);
+  color: #050505;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.75rem;
+  font-weight: 400;
+  padding: 10px 20px;
+  margin: 0 0 40px;
+  overflow-wrap: anywhere;
+}
+
+.timeline-grid,
+.education-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.timeline-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.timeline-card,
+.education-item,
+.languages-panel {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: #0b0b0b;
+  color: #fff;
+  transition:
+    transform var(--motion-medium) var(--motion-ease),
+    border-color var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) var(--motion-ease);
+}
+
+.timeline-card,
+.education-item {
+  padding: 22px;
+}
+
+.timeline-meta,
+.education-item p {
+  margin: 0 0 10px;
+  color: #00f5ff;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.timeline-card h3,
+.education-item h3,
+.languages-panel h3 {
+  margin: 0;
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 400;
+}
+
+.timeline-card h3,
+.education-item h3 {
+  font-size: 1.55rem;
+}
+
+.timeline-card ul,
+.education-item ul {
+  margin: 18px 0 0;
+  padding-left: 20px;
+  color: #e6e6e6;
+  line-height: 1.65;
+}
+
+.timeline-card li + li,
+.education-item li + li {
+  margin-top: 8px;
+}
+
+.education-layout {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+}
+
+.education-list {
+  display: grid;
+  gap: 20px;
+}
+
+.languages-panel {
+  overflow: hidden;
+}
+
+.languages-panel h3 {
+  background: var(--surface-light);
+  color: #050505;
+  font-size: 1.35rem;
+  padding: 12px 16px;
+}
+
+.languages-panel p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e6e6e6;
+}
+
+.languages-panel span {
+  color: #f8d66d;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.15rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .timeline-card:hover,
+  .education-item:hover,
+  .languages-panel:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 245, 255, 0.52);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (max-width: 900px) {
+  .timeline-grid,
+  .education-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .experience-section,
+  .education-section {
+    padding: 44px 16px 12px;
+  }
+
+  .experience-section h2,
+  .education-section h2 {
+    font-size: 1.12rem;
+    padding: 8px 12px;
+    margin-bottom: 22px;
+  }
+
+  .timeline-grid,
+  .education-layout,
+  .education-list {
+    gap: 12px;
+  }
+
+  .timeline-card,
+  .education-item {
+    padding: 16px;
+  }
+
+  .timeline-card h3,
+  .education-item h3 {
+    font-size: 1.15rem;
+  }
+
+  .timeline-meta,
+  .education-item p {
+    font-size: 0.86rem;
+  }
+
+  .timeline-card ul,
+  .education-item ul {
+    margin-top: 12px;
+    padding-left: 18px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .languages-panel h3 {
+    font-size: 1.15rem;
+    padding: 10px 12px;
+  }
+
+  .languages-panel p {
+    padding: 12px;
+    font-size: 0.92rem;
+  }
+
+  .languages-panel span {
+    font-size: 1rem;
+  }
+}

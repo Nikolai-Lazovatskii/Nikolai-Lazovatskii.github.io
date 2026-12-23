@@ -1,0 +1,57 @@
+:root {
+  --motion-fast: 220ms;
+  --motion-medium: 420ms;
+  --motion-slow: 760ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --surface-light: #bdc8c6;
+  --surface-light-muted: #aebbb9;
+  --surface-light-image: #c8d1cf;
+  font-family: 'IBM Plex Mono', monospace, 'Pixelify Sans', monospace, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #fff;
+  background-color: black;
+  letter-spacing: 0;
+}
+
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+
+html {
+  background: #050505;
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #00f5ff;
+  color: #050505;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,5 @@
+.DS_Store
+.env
+
+# Full-size PNG sources. The site uses the compressed .webp versions.
+frontend/src/assets/*.png
