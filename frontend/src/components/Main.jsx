@@ -125,6 +125,11 @@ const Main = () => {
                 containerized services and systems that can grow from useful
                 prototypes into production work.
               </p>
+              <div className="focus-tags" aria-label="Core focus areas">
+                {focusTags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
             </div>
 
             <div className="summary-terminal" aria-label="Profile facts">
@@ -136,16 +141,6 @@ const Main = () => {
               ))}
             </div>
           </Motion.section>
-
-          <Motion.div
-            className="focus-tags"
-            aria-label="Core focus areas"
-            variants={heroItemVariants}
-          >
-            {focusTags.map((tag) => (
-              <span key={tag}>{tag}</span>
-            ))}
-          </Motion.div>
 
           <Motion.div
             className="delivery-signals"

@@ -1,6 +1,7 @@
 import { motion as Motion } from 'motion/react'
 import './Experience.css'
 import { sectionRevealProps } from '../motion'
+import SectionTitle from './SectionTitle'
 
 const experiences = [
   {
@@ -26,7 +27,7 @@ const experiences = [
 const education = [
   {
     title: "Bachelor's Degree in Applied Informatics",
-    meta: 'Comenius University in Bratislava, FMFI UK / 2023 - 2026',
+    meta: 'Comenius University in Bratislava, FMFI UK / 2023 – 2026',
     details: [
       'Bachelor thesis: Mobile Mind-Mapping Tool.',
       'Result: successfully completed and defended.',
@@ -35,7 +36,7 @@ const education = [
   },
   {
     title: "Master's Degree in Applied Digital Management",
-    meta: 'Comenius University in Bratislava, Faculty of Management / 2026 - 2028 / Bratislava, Slovakia',
+    meta: 'Comenius University in Bratislava, Faculty of Management / 2026 – 2028',
     details: [
       'Status: currently studying.',
       'A master\'s programme combining management, digital technologies, data-driven decision-making, process improvement and the practical use of IT in business.',
@@ -54,10 +55,10 @@ const Experience = () => {
     <>
       <Motion.section
         id="experience"
-        className="experience-section"
+        className="section"
         {...sectionRevealProps}
       >
-        <h2>root@portfolio:~$ cat business_experience.log</h2>
+        <SectionTitle command="cat business_experience.log" />
         <div className="timeline-grid">
           {experiences.map((item) => (
             <article className="timeline-card" key={item.title}>
@@ -75,10 +76,10 @@ const Experience = () => {
 
       <Motion.section
         id="education"
-        className="education-section"
+        className="section"
         {...sectionRevealProps}
       >
-        <h2>root@portfolio:~$ cat education_and_languages</h2>
+        <SectionTitle command="cat education_and_languages" />
         <div className="education-layout">
           <div className="education-list">
             {education.map((item) => (

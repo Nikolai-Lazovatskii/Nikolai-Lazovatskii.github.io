@@ -1,6 +1,7 @@
 import { motion as Motion } from 'motion/react'
 import './ContactsInfo.css'
 import { sectionRevealProps } from '../motion'
+import SectionTitle from './SectionTitle'
 
 import fm from '../assets/fm.webp'
 import fmfi from '../assets/fmfi.webp'
@@ -16,6 +17,24 @@ const profileFacts = [
   ['role', 'DevOps / MLOps-oriented developer'],
   ['email', 'nicolas.lazov25@gmail.com'],
   ['city', 'Bratislava, Slovakia'],
+]
+
+const universities = [
+  {
+    href: 'https://fmph.uniba.sk',
+    label: 'Faculty of Mathematics, Physics and Informatics',
+    image: fmfi,
+  },
+  {
+    href: 'https://www.fm.uniba.sk',
+    label: 'Faculty of Management',
+    image: fm,
+  },
+  {
+    href: 'https://uniba.sk/en/',
+    label: 'Comenius University Bratislava',
+    image: uk,
+  },
 ]
 
 const contacts = [
@@ -45,10 +64,10 @@ const ContactsInfo = () => {
   return (
     <Motion.div
       id="contacts"
-      className="contactsInfo-container"
+      className="section"
       {...sectionRevealProps}
     >
-      <h2>root@portfolio:~$ cat Contacts&amp;Info</h2>
+      <SectionTitle command="cat Contacts&Info" />
 
       <div className="profile-layout">
         <div className="profile-copy">
@@ -81,16 +100,13 @@ const ContactsInfo = () => {
         </aside>
       </div>
 
-      <div className="info-container_badges" aria-label="University links">
-        <a href="https://fmph.uniba.sk" target="_blank" rel="noreferrer">
-          <img src={fmfi} alt="FMFI UK" />
-        </a>
-        <a href="https://www.fm.uniba.sk" target="_blank" rel="noreferrer">
-          <img src={fm} alt="Faculty of Management, Comenius University" />
-        </a>
-        <a href="https://uniba.sk/en/" target="_blank" rel="noreferrer">
-          <img src={uk} alt="Comenius University" />
-        </a>
+      <div className="link-cards universities">
+        {universities.map((university) => (
+          <a href={university.href} key={university.label} target="_blank" rel="noreferrer">
+            <img src={university.image} alt="" />
+            <span>{university.label}</span>
+          </a>
+        ))}
       </div>
 
       <div className="career-target">
@@ -110,14 +126,13 @@ const ContactsInfo = () => {
 
       <h3 className="contacts-title">Contacts</h3>
 
-      <div className="contacts">
+      <div className="link-cards contacts">
         {contacts.map((contact) => (
           <a
             href={contact.href}
             key={contact.label}
             target={contact.href.startsWith('http') ? '_blank' : undefined}
             rel={contact.href.startsWith('http') ? 'noreferrer' : undefined}
-            aria-label={contact.label}
           >
             <img src={contact.image} alt="" />
             <span>{contact.label}</span>

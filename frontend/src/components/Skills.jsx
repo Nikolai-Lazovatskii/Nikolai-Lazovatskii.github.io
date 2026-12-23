@@ -1,6 +1,7 @@
 import { motion as Motion } from 'motion/react'
 import './Skills.css'
 import { sectionRevealProps } from '../motion'
+import SectionTitle from './SectionTitle'
 
 const focusAreas = [
   {
@@ -40,7 +41,7 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Containerization & Orchestration',
+    title: 'Containers & Orchestration',
     items: [
       'Docker image building',
       'Multi-container apps',
@@ -121,10 +122,10 @@ const Skills = () => {
     <>
       <Motion.section
         id="focus"
-        className="focus-section"
+        className="section"
         {...sectionRevealProps}
       >
-        <h2>root@portfolio:~$ cat main_focus_areas</h2>
+        <SectionTitle command="cat main_focus_areas" />
         <div className="focus-grid">
           {focusAreas.map((area) => (
             <article className="focus-card" key={area.title}>
@@ -137,10 +138,10 @@ const Skills = () => {
 
       <Motion.section
         id="skills"
-        className="skills-section"
+        className="section"
         {...sectionRevealProps}
       >
-        <h2>root@portfolio:~$ cat technical_skills.json</h2>
+        <SectionTitle command="cat technical_skills.json" />
         <div className="skills-grid">
           {skillGroups.map((group) => (
             <article className="skill-card" key={group.title}>

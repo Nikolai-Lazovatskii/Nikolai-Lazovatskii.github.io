@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'motion/react'
 import './Projects.css'
 import { motionEase, sectionRevealProps } from '../motion'
+import SectionTitle from './SectionTitle'
 
 import scania from '../assets/scania.webp'
 import scania1 from '../assets/scania1.webp'
@@ -18,7 +19,11 @@ const projects = [
   {
     title: 'Nodify',
     subtitle: 'Bachelor thesis / cross-platform mind-mapping app',
-    images: [nodify1, nodify2, nodify3],
+    images: [
+      { src: nodify1, width: 760, height: 1648 },
+      { src: nodify2, width: 760, height: 1648 },
+      { src: nodify3, width: 760, height: 1648 },
+    ],
     imageMode: 'phone',
     impact: ['Defended thesis', 'Offline-first app', 'Mobile graph editor'],
     text: 'A complete mobile mind-mapping application created and successfully defended as my bachelor thesis at FMFI UK. The project combines product design, React Native engineering, offline-first data handling, cloud synchronization and a CI pipeline.',
@@ -44,7 +49,10 @@ const projects = [
   {
     title: 'ShopInfo Parser',
     subtitle: 'Electron desktop parser / Excel automation',
-    images: [shopinfo1, shopinfo2],
+    images: [
+      { src: shopinfo1, width: 894, height: 646 },
+      { src: shopinfo2, width: 1428, height: 670 },
+    ],
     imageMode: 'desktop',
     impact: ['Desktop automation', 'Excel export', 'Network resilience'],
     text: 'A desktop application for automatically collecting product information from the sanaks.ru catalog and exporting structured data to Excel. The app authorizes on the site, collects categories, visits product cards, extracts product details and creates a ready-to-use spreadsheet for assortment work.',
@@ -71,7 +79,10 @@ const projects = [
   {
     title: 'Tuktarov-Shop',
     subtitle: 'Telegram Mini App / backend and deployment',
-    images: [tukt1, tukt3],
+    images: [
+      { src: tukt1, width: 1228, height: 696 },
+      { src: tukt3, width: 1065, height: 481 },
+    ],
     imageMode: 'desktop',
     impact: ['VPS deployment', 'Docker Compose', 'Order backend'],
     text: 'A Telegram Mini App and backend project for product search and order management. The strongest part of this project is practical deployment work: Dockerized services, PostgreSQL data model and GitHub Actions deployment to a VPS over SSH.',
@@ -139,7 +150,10 @@ const projects = [
   {
     title: 'ScaniaService',
     subtitle: 'Earlier commercial website',
-    images: [scania, scania1],
+    images: [
+      { src: scania, width: 1600, height: 784 },
+      { src: scania1, width: 1600, height: 935 },
+    ],
     imageMode: 'desktop',
     impact: ['Real client', 'Responsive website', 'End-to-end delivery'],
     text: 'One of my first commercial web projects: a site for a car repair service. I handled the delivery end to end, from UI direction and frontend implementation to hosting and domain configuration.',
@@ -202,20 +216,6 @@ const Projects = () => {
   const selectedImage = hasImages
     ? currentProject.images[currentImg % currentProject.images.length]
     : null
-
-  const handlePrev = () => {
-    setDirection(-1)
-    setCurrentIndex((prev) => (prev === 0 ? projects.length - 1 : prev - 1))
-    setCurrentImg(0)
-    setImageDirection(1)
-  }
-
-  const handleNext = () => {
-    setDirection(1)
-    setCurrentIndex((prev) => (prev === projects.length - 1 ? 0 : prev + 1))
-    setCurrentImg(0)
-    setImageDirection(1)
-  }
 
   const handlePrevImg = () => {
     if (!hasImages) return
@@ -290,10 +290,10 @@ const Projects = () => {
   return (
     <Motion.div
       id="projects"
-      className="projects-container"
+      className="section"
       {...sectionRevealProps}
     >
-      <h2>root@portfolio:~$ cat Projects</h2>
+      <SectionTitle command="cat Projects" />
 
       <div className="project-tabs" role="tablist" aria-label="Selected projects">
         {projects.map((project, index) => (
@@ -314,126 +314,94 @@ const Projects = () => {
         ))}
       </div>
 
-      <div className="slider-container">
-        <button className="arrow left" onClick={handlePrev} type="button" aria-label="Previous project">
-          {'<'}
-        </button>
-
-        <Motion.div
-          className="project-stage"
-          layout
-          transition={{
-            layout: prefersReducedMotion
-              ? { duration: 0 }
-              : { duration: 0.55, ease: motionEase },
-          }}
-        >
-          <AnimatePresence initial={false} mode="popLayout" custom={panelMotion}>
-            <Motion.div
-              key={currentProject.title}
-              className={`slide ${currentProject.noVisual ? 'text-only' : ''}`}
-              id={panelId}
-              role="tabpanel"
-              aria-labelledby={`project-tab-${currentIndex}`}
-              custom={panelMotion}
-              variants={projectPanelVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={panelTransition}
-            >
-              <div className="slide-heading">
-                <p>{currentProject.subtitle}</p>
-                <h2>{currentProject.title}</h2>
-              </div>
-
-              <div className="impact-strip" aria-label={`${currentProject.title} impact`}>
+      <div className="project-stage">
+        <AnimatePresence initial={false} mode="popLayout" custom={panelMotion}>
+          <Motion.div
+            key={currentProject.title}
+            className={`slide ${currentProject.noVisual ? 'text-only' : ''}`}
+            id={panelId}
+            role="tabpanel"
+            aria-labelledby={`project-tab-${currentIndex}`}
+            custom={panelMotion}
+            variants={projectPanelVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={panelTransition}
+          >
+            <div className="slide-heading">
+              <p>{currentProject.subtitle}</p>
+              <h3>{currentProject.title}</h3>
+              <div className="impact-strip">
                 {currentProject.impact.map((item) => (
                   <span key={item}>{item}</span>
                 ))}
               </div>
+            </div>
 
-              <div className="slide-info">
-                {hasImages && (
-                  <div className={`slide-image-block ${currentProject.imageMode || 'desktop'}`}>
-                    <div className="project-image-frame">
-                      <AnimatePresence
-                        initial={false}
-                        mode="popLayout"
-                        custom={imageMotion}
-                      >
-                        <Motion.img
-                          key={selectedImage}
-                          src={selectedImage}
-                          alt={`${currentProject.title} screenshot`}
-                          loading={currentIndex === 0 ? 'eager' : 'lazy'}
-                          decoding="async"
-                          custom={imageMotion}
-                          variants={projectImageVariants}
-                          initial="enter"
-                          animate="center"
-                          exit="exit"
-                          transition={imageTransition}
-                        />
-                      </AnimatePresence>
-                    </div>
-
-                    <div className="image-arrows">
-                      <button
-                        className="image-arrow"
-                        onClick={handlePrevImg}
-                        type="button"
-                        aria-label="Previous screenshot"
-                      >
+            <div className={`slide-info ${currentProject.imageMode || ''}`}>
+              {hasImages && (
+                <figure className="shot">
+                  <figcaption className="shot-bar">
+                    <span>
+                      screenshot {currentImg + 1}/{currentProject.images.length}
+                    </span>
+                    <span className="shot-controls">
+                      <button onClick={handlePrevImg} type="button" aria-label="Previous screenshot">
                         {'<'}
                       </button>
-                      <span>
-                        {currentImg + 1}/{currentProject.images.length}
-                      </span>
-                      <button
-                        className="image-arrow"
-                        onClick={handleNextImg}
-                        type="button"
-                        aria-label="Next screenshot"
-                      >
+                      <button onClick={handleNextImg} type="button" aria-label="Next screenshot">
                         {'>'}
                       </button>
-                    </div>
+                    </span>
+                  </figcaption>
+                  <div className="shot-view">
+                    <AnimatePresence initial={false} mode="popLayout" custom={imageMotion}>
+                      <Motion.img
+                        key={selectedImage.src}
+                        src={selectedImage.src}
+                        width={selectedImage.width}
+                        height={selectedImage.height}
+                        alt={`${currentProject.title} screenshot ${currentImg + 1}`}
+                        decoding="async"
+                        custom={imageMotion}
+                        variants={projectImageVariants}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                        transition={imageTransition}
+                      />
+                    </AnimatePresence>
                   </div>
+                </figure>
+              )}
+
+              <div className="proj-info">
+                <p>{currentProject.text}</p>
+
+                <h4>Technical highlights</h4>
+                <ul>
+                  {currentProject.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <h4>Technologies</h4>
+                <ul className="tech-list">
+                  {currentProject.technologies.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+
+                {currentProject.link && (
+                  <a href={currentProject.link} target="_blank" rel="noreferrer">
+                    {currentProject.linkLabel || 'Open project'}
+                  </a>
                 )}
-
-                <div className="proj-info">
-                  <h3>Info:</h3>
-                  <p>{currentProject.text}</p>
-
-                  <h3>Technical highlights:</h3>
-                  <ul>
-                    {currentProject.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <h3>Technologies:</h3>
-                  <ul className="tech-list">
-                    {currentProject.technologies.map((tech) => (
-                      <li key={tech}>{tech}</li>
-                    ))}
-                  </ul>
-
-                  {currentProject.link && (
-                    <a href={currentProject.link} target="_blank" rel="noreferrer">
-                      {currentProject.linkLabel || 'Open project'}
-                    </a>
-                  )}
-                </div>
               </div>
-            </Motion.div>
-          </AnimatePresence>
-        </Motion.div>
-
-        <button className="arrow right" onClick={handleNext} type="button" aria-label="Next project">
-          {'>'}
-        </button>
+            </div>
+          </Motion.div>
+        </AnimatePresence>
       </div>
     </Motion.div>
   )

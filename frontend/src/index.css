@@ -1,4 +1,5 @@
 :root {
+  --page-width: 1240px;
   --motion-fast: 220ms;
   --motion-medium: 420ms;
   --motion-slow: 760ms;
@@ -53,5 +54,41 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Shared page grid: every section lines up on the same left and right edge. */
+.section {
+  width: min(100% - 80px, var(--page-width));
+  margin: 0 auto;
+  padding: 72px 0 0;
+}
+
+.section-title {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0 0 28px;
+  padding: 8px 18px;
+  background: var(--surface-light);
+  color: #050505;
+  font-family: 'Pixelify Sans', monospace;
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+@media (max-width: 680px) {
+  .section {
+    width: calc(100% - 32px);
+    padding-top: 52px;
+  }
+
+  .section-title {
+    margin-bottom: 18px;
+    padding: 7px 12px;
+    font-size: 1.2rem;
+  }
+
+  .section-title-host {
+    display: none;
   }
 }

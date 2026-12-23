@@ -1,23 +1,3 @@
-.experience-section,
-.education-section {
-  width: 100%;
-  padding: 64px 40px 24px;
-}
-
-.experience-section h2,
-.education-section h2 {
-  display: inline-block;
-  max-width: 100%;
-  background-color: var(--surface-light);
-  color: #050505;
-  font-family: 'Pixelify Sans', monospace;
-  font-size: 1.75rem;
-  font-weight: 400;
-  padding: 10px 20px;
-  margin: 0 0 40px;
-  overflow-wrap: anywhere;
-}
-
 .timeline-grid,
 .education-layout {
   display: grid;
@@ -95,8 +75,7 @@
 }
 
 .languages-panel h3 {
-  background: var(--surface-light);
-  color: #050505;
+  color: #00f5ff;
   font-size: 1.35rem;
   padding: 12px 16px;
 }
@@ -134,18 +113,6 @@
 }
 
 @media (max-width: 680px) {
-  .experience-section,
-  .education-section {
-    padding: 44px 16px 12px;
-  }
-
-  .experience-section h2,
-  .education-section h2 {
-    font-size: 1.12rem;
-    padding: 8px 12px;
-    margin-bottom: 22px;
-  }
-
   .timeline-grid,
   .education-layout,
   .education-list {
